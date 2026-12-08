@@ -1,9 +1,9 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import {
-  Activity, ArrowDownLeft, ArrowUpRight, Bell, ChevronDown, CircleHelp,
+  Activity, ArrowUpRight, Bell, ChevronDown, CircleHelp,
   Clock3, Download, FileText, Filter, HandCoins, LayoutDashboard, Menu,
   MoreHorizontal, Plus, Search, Settings, ShieldCheck, SlidersHorizontal,
-  Users, Wallet, X, Check, Landmark, MapPin, CalendarDays, ExternalLink,
+  Users, Wallet, X, Check, Landmark, MapPin, ExternalLink,
 } from "lucide-react";
 
 type Status = "Completed" | "Processing" | "Pending";
@@ -103,7 +103,7 @@ export default function App() {
   );
 }
 
-function Stat({ icon, label, value, trend, note, tone }: { icon: React.ReactNode; label: string; value: string; trend: string; note: string; tone: string }) {
+function Stat({ icon, label, value, trend, note, tone }: { icon: ReactNode; label: string; value: string; trend: string; note: string; tone: string }) {
   return <div className="stat-card"><div className={`stat-icon ${tone}`}>{icon}</div><div className="stat-label">{label}</div><div className="stat-value">{value}</div><div className="stat-foot"><span className="trend"><ArrowUpRight size={13} />{trend}</span><span>{note}</span></div></div>;
 }
 
